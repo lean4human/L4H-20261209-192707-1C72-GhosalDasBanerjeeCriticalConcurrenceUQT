@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192707-1C72-GhosalDasBanerjeeCriticalConcurrenceUQT",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the exact critical concurrence when a qubit channel acts on Bob’s half of a nonmaximally entangled two-qubit pure state. Prove that the threshold is\n\n$$C_*=\\frac{\\sqrt{5-2\\sqrt{3}}}{3}.$$\n\nFor every $a\\in(1/2,1)$, show that any qubit channel producing a shared state useful for universal quantum teleportation requires $C(a)>C_*$. Conversely, whenever $C(a)>C_*$, show that some non-unital qubit channel produces such a state.",
+          "title": "Ghosal–Das–Banerjee’s exact critical concurrence for universal quantum teleportation",
+          "value": "The threshold determines exactly which initial concurrences allow a useful universal teleportation resource after one-sided noise. Together with Proposition 8, it identifies the interval $C_*<C(a)\\le 1/2$ in which a non-unital channel can succeed and every unital channel fails."
+        },
+        "zh": {
+          "statement": "确定量子比特信道作用于非最大纠缠双量子比特纯态的 Bob 一侧时的精确临界纠缠度。证明临界值为\n\n$$C_*=\\frac{\\sqrt{5-2\\sqrt{3}}}{3}.$$\n\n对每个 $a\\in(1/2,1)$，证明任意能使共享态可用于普适量子隐形传态的量子比特信道都要求 $C(a)>C_*$。反之，只要 $C(a)>C_*$，就存在一个能产生这类共享态的非幺量子比特信道。",
+          "title": "Ghosal–Das–Banerjee 普适量子隐形传态的精确临界纠缠度",
+          "value": "该阈值精确刻画了哪些初态纠缠度允许单侧信道产生可用于普适量子隐形传态的资源。结合命题 8，可知在 $C_*<C(a)\\le 1/2$ 内，非幺信道可以成功，而所有幺信道均无法成功。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arkaprabha Ghosal",
+          "Debarshi Das",
+          "Subhashish Banerjee"
+        ],
+        "locator": "arXiv:2102.02054v2, Section V.B, printed and PDF p. 15, left column, Conjecture 1 and the immediately following precise-value question. See pp. 14–15 for Eq. (50) and its radical and pp. 2–4 for the criterion and channel definitions.",
+        "path": "README.md",
+        "prior_credit": "Ghosal, Das and Banerjee prove the separate unital threshold in Proposition 8 and give the non-unital amplitude-damping family in Eq. (50), whose threshold is the radical they approximate as 0.41. The exact radical is about 0.4131045583, so the decimal in Conjecture 1 is recorded as the paper’s approximation. The authors explicitly leave the precise critical value open. The cited TrureTuring theorem establishes necessity across all finite Kraus channels and existence of a non-unital channel for every concurrence above the exact threshold.",
+        "revision": "e2071b45d079da5226221c2de8354d811f7a530f",
+        "sha256": "643492bb5c1b31ee4bb32b7082dd8ff2b4a7155e76265ddb09ce9b26af1f1e87"
+      },
+      "state": "preparing",
+      "target_digest": "5c5071475c6015ed3bdf2131c72986e9b25a2803c9f14ac430bba6a0fb65790d"
+    }
+  }
 }

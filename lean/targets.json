@@ -24,6 +24,30 @@
           "value": "该阈值精确刻画了哪些初态纠缠度允许单侧信道产生可用于普适量子隐形传态的资源。结合命题 8，可知在 $C_*<C(a)\\le 1/2$ 内，非幺信道可以成功，而所有幺信道均无法成功。"
         }
       },
+      "review": {
+        "boundary_cases": "The open interval excludes a = 1/2 and a = 1. At C(a) = Cstar the necessary strict inequality rules out usefulness. Equality t = 1/3 gives only the classical fidelity bound.",
+        "correspondence": {
+          "conclusion": "The target requires Cstar to be strictly below the initial concurrence for every useful channel and supplies a non-unital useful channel whenever that strict inequality holds.",
+          "correspondence": "Each clause is anchored to the frozen README wording and to a literal fragment of the frozen Target.lean proposition or its definitions.",
+          "definitions": "The source and target use the Schmidt-form vector, concurrence, finite Kraus completeness, non-unitality, the Bob-side output, and the local-unitary correlation criterion.",
+          "hypotheses": "The parameter lies strictly in 1/2<a<1, the channel is trace preserving through its finite Kraus family, and usefulness uses t strictly greater than 1/3.",
+          "reviewer": "site-review-3yn1gc0hK058NrCy2VliF1k-YSaqXtUdChBUzmmhgps",
+          "scope": "The registered precise-value question is the sharp threshold and its non-unital attainment. Conjecture 1 also mentions a proper subset, and Section VII separately asks for full channel classifications and higher-dimensional work.",
+          "source_statement": "The source asks for the exact critical value after Conjecture 1 and the target states that value together with both directions for every 1/2<a<1."
+        },
+        "dependencies": "The frozen target imports Mathlib. The proof candidate identifies its definitions with the pinned TrureTuring claim. Topic CI checks the Lean bridge.",
+        "domains": "The reviewed domain is real a with 1/2<a<1, finite natural-indexed Kraus families of complex 2 by 2 matrices, and two-qubit complex matrices.",
+        "evidence": {
+          "audit_sha256": "e565fc84c58db3dcef859249a91840632f7383215a088997ec7c441c96621c24",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ba4d754b040c32fd64d321ac3cfcb65f896128766dd3737341ef0ba698d688e6"
+        },
+        "nonvacuity": "For a = 3/4 the concurrence is sqrt(3)/2 > Cstar and the registered result supplies a two-Kraus witness. The identity family is trace preserving for every allowed a.",
+        "preparer": "site-publication-e2071b45d079da5226221c2de8354d811f7a530f",
+        "reviewer": "site-review-3yn1gc0hK058NrCy2VliF1k-YSaqXtUdChBUzmmhgps",
+        "source_sha256": "643492bb5c1b31ee4bb32b7082dd8ff2b4a7155e76265ddb09ce9b26af1f1e87",
+        "target_digest": "5c5071475c6015ed3bdf2131c72986e9b25a2803c9f14ac430bba6a0fb65790d"
+      },
       "source": {
         "authors": [
           "Arkaprabha Ghosal",
@@ -36,7 +60,7 @@
         "revision": "e2071b45d079da5226221c2de8354d811f7a530f",
         "sha256": "643492bb5c1b31ee4bb32b7082dd8ff2b4a7155e76265ddb09ce9b26af1f1e87"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5c5071475c6015ed3bdf2131c72986e9b25a2803c9f14ac430bba6a0fb65790d"
     }
   }

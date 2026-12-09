@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The literal rational 41/100 is smaller than the radical. The document registers the precise-value question immediately after Conjecture 1.",
+      "clause": "statement.threshold",
+      "conclusion": "The exact threshold is the displayed radical. Its decimal expansion starts 0.4131045583, and the paper reports it approximately as 0.41 on page 15.",
+      "definitions": "Cstar is defined as Real.sqrt (5 - 2 * Real.sqrt 3) divided by 3, matching the radical continued from the paper’s printed pages 14 and 15.",
+      "dependencies": "The value is defined directly in Target.lean and the upstream result links the same Cstar definition to the result declaration at the fixed revision.",
+      "hypotheses": "The radical is the threshold of the paper’s displayed non-unital family. The published question asks whether a channel can do better, which requires a bound for the full channel domain.",
+      "nonvacuity": "The fixed upstream result proves attainment above this constant by a concrete non-unital channel, so the radical is used in a nonvacuous target.",
+      "quantifiers": "Cstar is one real constant for the entire family of input states and channels.",
+      "scope_and_credit": "The paper authors receive original-question credit, while TrureTuring receives prior-solution credit for the later exact formal result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement excludes the endpoints of the Schmidt parameter interval and does not weaken the strict inequality to a non-strict one at the threshold.",
+      "clause": "statement.quantifiers",
+      "conclusion": "For each such a and every channel satisfying those assumptions, usefulness implies the strict inequality Cstar < conc a.",
+      "definitions": "The initial concurrence is conc a = 2*sqrt(a*(1-a)), and usefulness is the frozen local-unitary correlation predicate on the channel output.",
+      "dependencies": "The quantifier and implication are literal Target.lean bytes, and the fixed result theorem proves the corresponding claim after definition identification.",
+      "hypotheses": "Necessity assumes only the finite Kraus trace-preserving equation and UsefulUQT of the output, exactly as in the Target.lean conjunction.",
+      "nonvacuity": "The paper’s Section V.B family and the fixed result show that the same parameter interval contains inputs with useful outputs above the threshold.",
+      "quantifiers": "The outer quantifier is every real a, restricted by two strict hypotheses 1/2<a and a<1, followed by every finite Kraus family in the necessity conjunct.",
+      "scope_and_credit": "The universal necessity is credited to the fixed formal result, while the paper is credited for posing the unresolved exact-value question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at Cstar is excluded from the existential direction, and the outer parameter endpoints remain excluded exactly as in the source setup.",
+      "clause": "statement.attainment",
+      "conclusion": "The target asserts existence of a non-unital qubit channel producing a useful shared state for every above-threshold input.",
+      "definitions": "The existential witnesses must satisfy IsKrausChannel, NonUnital, and UsefulUQT of out a K, all defined in the frozen target.",
+      "dependencies": "Solution.lean invokes the fixed result declaration after proving the target and upstream definitions coincide for Pauli matrices, output, usefulness, channels, and concurrence.",
+      "hypotheses": "The only converse hypothesis is the strict above-threshold concurrence inequality together with the outer 1/2<a<1 assumptions.",
+      "nonvacuity": "The fixed declaration constructs a two-Kraus amplitude-damping witness, and the paper’s Eq. (50) is the source family supporting this direction.",
+      "quantifiers": "For each already quantified a, the converse assumes Cstar < conc a and existentially quantifies a natural m and a finite Kraus family K.",
+      "scope_and_credit": "The authors give the amplitude-damping family in Eq. (50). The fixed TrureTuring result establishes the full sharp threshold, including this existence direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 is allowed as an index type, and its empty sum is zero, so it cannot satisfy equality with the two-dimensional identity. No bound on the Kraus family size is needed.",
+      "clause": "assumptions.channel",
+      "conclusion": "The target ranges over the standard finite Kraus representation of a qubit channel and does not narrow the channel class to the paper’s displayed example.",
+      "definitions": "IsKrausChannel is the matrix equation sum over k of the conjugate-transpose product K k dagger times K k equal to the identity matrix.",
+      "dependencies": "The frozen Target.lean definition is self-contained over Mathlib, while Solution.lean identifies it with the upstream IsKrausChannel definition.",
+      "hypotheses": "The trace-preserving completeness equation is imposed wherever the target quantifies a channel, including both necessity and attainment witnesses.",
+      "nonvacuity": "The fixed result’s amplitude-damping witness satisfies the same completeness equation and therefore inhabits the target channel domain.",
+      "quantifiers": "The channel definition is for every natural m and every function from Fin m to complex 2 by 2 matrices, matching a finite Kraus family.",
+      "scope_and_credit": "Channel-domain fidelity is a formalization choice checked against the paper’s Kraus equations and is independent of the later proof attribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tensor order is fixed as Alice first and Bob second, and the adjoint is applied to the full tensor operator in every summand.",
+      "clause": "assumptions.output",
+      "conclusion": "The resulting rho_f is exactly the one-sided channel output used by the paper and by the usefulness predicate.",
+      "definitions": "The target defines psi in Schmidt form, initial as its rank-one density matrix, and out as the finite Kraus sum of conjugated tensor-product transforms.",
+      "dependencies": "The proof candidate expands the fixed finite Kraus matrix map and rank-one density when identifying the two output definitions. The equality proof is for topic CI to check.",
+      "hypotheses": "The output uses the same trace-preserving channel family already quantified by IsKrausChannel and places the channel on Bob’s second tensor factor.",
+      "nonvacuity": "The paper’s Eq. (10) Kraus action and the fixed declaration both provide concrete finite sums of this form for the witness channel.",
+      "quantifiers": "For each finite Kraus index k the output sums the transformed initial density matrix, with the identity acting on Alice and K k on Bob.",
+      "scope_and_credit": "This clause records the source mathematical construction and the formal identification needed to reuse the fixed upstream theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 1/3 the optimal average fidelity is exactly 2/3. All off-diagonal correlations are zero in the chosen local frame, and equal diagonal magnitudes give zero fidelity deviation.",
+      "clause": "assumptions.useful",
+      "conclusion": "The predicate is the canonical equal-magnitude negative correlation criterion for useful universal teleportation used in the source’s Sections II.B and II.C.",
+      "definitions": "The correlation entry is the real part of the trace against Pauli tensor products, and the target requires the transformed correlation matrix to be the diagonal map with entries -t.",
+      "dependencies": "The frozen target defines the Pauli order X,Y,Z and corr directly, and Solution.lean aligns both with the fixed upstream definitions before invoking result.",
+      "hypotheses": "The matrices U and V must belong to the complex unitary groups on Fin 2, with no extra channel-specific assumption in the criterion.",
+      "nonvacuity": "The amplitude-damping witness in the fixed result supplies a t above 1/3 and a local Pauli conjugation giving the required negative isotropic form.",
+      "quantifiers": "Usefulness existentially quantifies local unitary matrices U and V and a real t, then requires t to be strictly greater than 1/3.",
+      "scope_and_credit": "The criterion is sourced to the paper’s canonical-form discussion, while its all-channel theorem is credited to the fixed formal declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a = 1/2 the state is maximally entangled and at a = 1 it is a product state. Both are outside the registered interval.",
+      "clause": "assumptions.initial",
+      "conclusion": "The Schmidt-form vector and density match Section V of the paper. The initial concurrence is twice the square root of the product of the two weights, as in Target.lean line 53.",
+      "definitions": "The two nonzero vector entries are sqrt(a) and sqrt(1-a) on (0,0) and (1,1). The initial density is the outer product of this vector with its conjugate.",
+      "dependencies": "Target.lean uses Mathlib square roots, complex conjugation and vector outer products. The fixed upstream psi has the same case split.",
+      "hypotheses": "The two strict bounds ensure positive Schmidt weights and ensure that a is the larger weight, which fixes the Schmidt ordering.",
+      "nonvacuity": "The interval contains a = 3/4, for which the two positive weights are 3/4 and 1/4 and the represented state has norm one.",
+      "quantifiers": "The same real a governs both Schmidt coefficients. The outer proposition ranges over all a in the open interval from 1/2 to 1.",
+      "scope_and_credit": "The initial family, concurrence formula and nonmaximal regime come from Ghosal, Das and Banerjee, Section V, pages 11–13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the sum equals the identity, the family is unital and cannot serve as the existence witness. It remains eligible in the necessity conjunct.",
+      "clause": "assumptions.nonunital",
+      "conclusion": "The adjoint is on the right in the non-unitality test and on the left in the trace-preservation test, as required for the two separate conditions.",
+      "definitions": "The channel image of the identity is the sum over k of K_k times its adjoint, and non-unitality means that this sum differs from the identity.",
+      "dependencies": "The frozen inequality is textually the same as upstream NonUnital up to the qualified name of the qubit matrix type.",
+      "hypotheses": "The existence conjunct separately imposes Kraus trace preservation. It therefore asks for a channel that satisfies completeness and also changes the identity.",
+      "nonvacuity": "The paper’s Eq. (50) gives a non-unital family, and the registered theorem constructs a two-Kraus non-unital witness for every allowed a above the threshold.",
+      "quantifiers": "The predicate applies to any finite Kraus family. Only the existential half of the target requires the chosen family to be non-unital.",
+      "scope_and_credit": "Section II.D defines non-unitality. The authors give the example family in Section V.B and the fixed result proves its above-threshold applicability.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices outside the three Pauli axes are excluded by Fin 3. The usefulness predicate separately requires all six off-diagonal entries to vanish in the local frame.",
+      "clause": "assumptions.correlation",
+      "conclusion": "The formal correlation agrees with the entries in the paper’s Eq. (2) and its use in the local canonical form of Eq. (3).",
+      "definitions": "The target orders the Pauli matrices X, Y and Z, defines Y as i times XZ, and takes the real part of the trace against the tensor product of the selected axes.",
+      "dependencies": "The frozen target uses Mathlib matrix products, tensor products, trace and real parts. The candidate supplies a Pauli identification for its upstream bridge.",
+      "hypotheses": "For the physical output from a trace-preserving Kraus family, the state and both Pauli factors are Hermitian, so their trace pairing is real.",
+      "nonvacuity": "There are three explicit Pauli matrices in the frozen definition. The output of the registered witness has a local frame in which all three diagonal entries are negative.",
+      "quantifiers": "Both i and j range over the same three Pauli axes. The condition in UsefulUQT concerns all nine entries of the transformed correlation matrix.",
+      "scope_and_credit": "The definition records the paper’s correlation convention. Taking the real part makes the codomain explicit in Lean.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ba4d754b040c32fd64d321ac3cfcb65f896128766dd3737341ef0ba698d688e6",
+  "repository": "lean4human/L4H-20261209-192707-1C72-GhosalDasBanerjeeCriticalConcurrenceUQT",
+  "reviewer_operation": "site-review-3yn1gc0hK058NrCy2VliF1k-YSaqXtUdChBUzmmhgps",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In arXiv:2102.02054v2, Section V.B, the paragraph immediately after Conjecture 1 explicitly asks for the precise value. The frozen README states this question with the proposed exact answer and two threshold obligations. The target covers the entire registered question. Proposition 8 handles the unital class above concurrence 1/2, and Eq. (50) gives non-unital attainment above the radical on pages 14–15. The fixed TrureTuring claim supplies all-channel necessity and the converse. Conjecture 1 also mentions properness. The failing non-unital family on page 13, using Eq. (21), supplies a channel outside the successful class for each permitted input. The frozen threshold goal formalizes existence and necessity. Section VII asks for full one-side non-unital, two-side and mixed-input characterizations and suggests a higher-dimensional extension.",
+  "source_digest": "643492bb5c1b31ee4bb32b7082dd8ff2b4a7155e76265ddb09ce9b26af1f1e87",
+  "target_id": "proposition"
+}

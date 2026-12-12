@@ -2,11 +2,13 @@
 import Target
 import D5.S3.Quantum.Entanglement.UniversalTeleportationCriticalConcurrence
 
+open Matrix
+open scoped BigOperators Kronecker
+
 open D5.S3.Quantum.Entanglement.UniversalTeleportationCriticalConcurrence
   (psi initial out UsefulUQT NonUnital Cstar conc claim result)
 open D5.S3.Quantum.Entanglement.SteeringEllipsoidFullyEntangledFraction (pauli corr)
 open D5.S3.QuantumChannels.SwitchUselessConcatenationRefutation (IsKrausChannel)
-open D5.S3.Quantum.PureState.PureStateHandshake (rankOneDensity)
 
 private theorem teleportationPauli_eq (i : Fin 3) :
     GhosalDasBanerjee2021.pauli i = pauli i := by
@@ -15,10 +17,21 @@ private theorem teleportationPauli_eq (i : Fin 3) :
 private theorem teleportationOut_eq {m : ℕ} (a : ℝ)
     (K : Fin m → GhosalDasBanerjee2021.QubitMatrix) :
     GhosalDasBanerjee2021.out a K = out a K := by
-  simp only [GhosalDasBanerjee2021.out, out,
-    D5.S3.Quantum.Foundation.FiniteKrausChannel.PhyslibLeaf.MatrixMap.of_kraus,
-    LinearMap.sum_apply, LinearMap.coe_mk, AddHom.coe_mk,
-    GhosalDasBanerjee2021.initial, initial, rankOneDensity, GhosalDasBanerjee2021.psi, psi]
+  let L : Fin m → GhosalDasBanerjee2021.TwoQubitMatrix :=
+    fun k => (1 : GhosalDasBanerjee2021.QubitMatrix) ⊗ₖ K k
+  have hInitial : GhosalDasBanerjee2021.initial a = initial a := by
+    change Matrix.vecMulVec (GhosalDasBanerjee2021.psi a)
+      (star (GhosalDasBanerjee2021.psi a)) = Matrix.vecMulVec (psi a) (star (psi a))
+    rfl
+  calc
+    GhosalDasBanerjee2021.out a K = ∑ k, L k * initial a * (L k)ᴴ := by
+      change (∑ k, L k * GhosalDasBanerjee2021.initial a * (L k)ᴴ) = _
+      rw [hInitial]
+    _ = out a K := by
+      symm
+      simp only [out.eq_def, L,
+        D5.S3.Quantum.Foundation.FiniteKrausChannel.PhyslibLeaf.MatrixMap.of_kraus,
+        LinearMap.sum_apply, LinearMap.coe_mk, AddHom.coe_mk]
 
 private theorem teleportationUseful_eq (ρ : GhosalDasBanerjee2021.TwoQubitMatrix) :
     GhosalDasBanerjee2021.UsefulUQT ρ = UsefulUQT ρ := by
